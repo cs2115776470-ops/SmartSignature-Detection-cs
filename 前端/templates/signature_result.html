@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+{% block title %}签名检测结果{% endblock %}
+
+{% block content %}
+<h3>签名检测结果</h3>
+<p class="text-muted">检测完成，结果如下：</p>
+
+<div class="alert alert-info">
+    <strong>检测到 {{ num_signatures }} 个签名</strong>
+</div>
+
+<div class="d-flex justify-content-around mt-4 flex-wrap gap-4">
+    <div class="text-center">
+        <img src="{{ url_for('static', filename='results/' + document) }}" class="img-preview" style="max-width: 500px; max-height: 600px;">
+        <div class="mt-2">原始票据图像</div>
+    </div>
+    <div class="text-center">
+        <a href="{{ url_for('static', filename='results/' + result) }}" download>
+            <img src="{{ url_for('static', filename='results/' + result) }}" class="img-preview" style="max-width: 500px; max-height: 600px;">
+        </a>
+        <div class="mt-2">检测结果 ⬇</div>
+    </div>
+</div>
+
+{% if detections %}
+<div class="mt-4">
+    <h5>检测详情：</h5>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>序号</th>
+                <th>位置 (x1, y1, x2, y2)</th>
+                <th>置信度</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detection in detections %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ detection.bbox }}</td>
+                <td>{{ "%.2f"|format(detection.confidence) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+{% if authenticities and authenticities|length > 0 %}
+<div class="mt-4">
+    <h5>签名真伪识别结果：</h5>
+    {% for auth in authenticities %}
+    <div class="mt-3 mb-4" style="border: 1px solid #ddd; padding: 15px; border-radius: 5px;">
+        <h6>签名{{ auth.signature_index }} (位置:{{ auth.bbox }})</h6>
+        {% if auth.is_genuine %}
+        <div class="alert alert-success">
+            <h6><strong>✓ 真实签名</strong></h6>
+            <p>系统判断该签名为<strong>真实签名</strong>。</p>
+            <ul class="mb-0">
+                <li>置信度：{{ "%.2f"|format(auth.confidence * 100) }}%</li>
+                {% if auth.reason %}
+                <li>判断依据：{{ auth.reason }}</li>
+                {% endif %}
+            </ul>
+        </div>
+        {% else %}
+        <div class="alert alert-danger">
+            <h6><strong>✗ 疑似伪造签名</strong></h6>
+            <p>系统判断该签名为<strong>疑似伪造签名</strong>。</p>
+            <ul class="mb-0">
+                <li>置信度：{{ "%.2f"|format(auth.confidence * 100) }}%</li>
+                {% if auth.reason %}
+                <li>判断依据：{{ auth.reason }}</li>
+                {% endif %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        {% if auth.signature_crop %}
+        <div class="mt-3">
+            <h6>提取的签名区域：</h6>
+            <img src="{{ url_for('static', filename='results/' + auth.signature_crop) }}" class="img-thumbnail" style="max-width: 300px;">
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% elif authenticity %}
+<div class="mt-4">
+    <h5>签名真伪识别结果：</h5>
+    {% if authenticity.is_genuine %}
+    <div class="alert alert-success">
+        <h6><strong>✓ 真实签名</strong></h6>
+        <p>系统判断该签名为<strong>真实签名</strong>。</p>
+        <ul class="mb-0">
+            <li>置信度：{{ "%.2f"|format(authenticity.confidence * 100) }}%</li>
+            {% if authenticity.reason %}
+            <li>判断依据：{{ authenticity.reason }}</li>
+            {% endif %}
+        </ul>
+    </div>
+    {% else %}
+    <div class="alert alert-danger">
+        <h6><strong>✗ 疑似伪造签名</strong></h6>
+        <p>系统判断该签名为<strong>疑似伪造签名</strong>。</p>
+        <ul class="mb-0">
+            <li>置信度：{{ "%.2f"|format(authenticity.confidence * 100) }}%</li>
+            {% if authenticity.reason %}
+            <li>判断依据：{{ authenticity.reason }}</li>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}
+    
+    {% if signature_crop %}
+    <div class="mt-3">
+        <h6>提取的签名区域：</h6>
+        <img src="{{ url_for('static', filename='results/' + signature_crop) }}" class="img-thumbnail" style="max-width: 300px;">
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="/signature_page" class="btn btn-primary">继续检测</a>
+</div>
+{% endblock %}

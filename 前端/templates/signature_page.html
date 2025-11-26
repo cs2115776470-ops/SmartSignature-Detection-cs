@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}票据签名检测{% endblock %}
+
+{% block content %}
+<h3>票据签名检测与识别</h3>
+<p class="text-muted">上传票据图像，系统将自动检测签名位置并识别签名真伪。</p>
+
+<form action="/signature" method="post" enctype="multipart/form-data" class="mt-4">
+    <div class="mb-3">
+        <label for="document" class="form-label">上传票据图像：<span class="text-danger">*</span></label>
+        <input type="file" class="form-control" name="document" id="document" accept="image/*" required>
+        <small class="form-text text-muted">支持 JPG、PNG 等常见图片格式</small>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">开始检测</button>
+</form>
+
+<div class="mt-4">
+    <h5>功能说明：</h5>
+    <ul>
+        <li><strong>签名位置检测：</strong>使用YOLO模型自动检测票据中的签名位置，并用边界框标注</li>
+        <li><strong>签名真伪识别：</strong>系统自动分析检测到的签名特征，判断签名真伪</li>
+        <li><strong>检测结果：</strong>显示检测到的签名数量、位置、置信度和真伪判断结果</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}检测失败{% endblock %}
+
+{% block content %}
+<h3>签名检测失败</h3>
+
+<div class="alert alert-danger">
+    <h5><strong>依赖缺失</strong></h5>
+    <p>系统无法加载检测模型，原因是缺少必要的依赖包。</p>
+    <hr>
+    <p><strong>错误信息：</strong></p>
+    <pre class="bg-light p-3">{{ error_message }}</pre>
+</div>
+
+<div class="alert alert-info">
+    <h5><strong>解决方案</strong></h5>
+    <p>请在命令行中执行以下命令来修复依赖问题：</p>
+    <ol>
+        <li><strong>卸载并重新安装 psutil：</strong>
+            <pre class="bg-light p-2 mt-2">pip uninstall psutil -y
+pip install psutil</pre>
+        </li>
+        <li><strong>如果还有问题，尝试强制重新安装：</strong>
+            <pre class="bg-light p-2 mt-2">pip install --force-reinstall --no-cache-dir psutil</pre>
+        </li>
+        <li><strong>验证安装：</strong>
+            <pre class="bg-light p-2 mt-2">python -c "import psutil; print('psutil OK')"</pre>
+        </li>
+    </ol>
+    <p class="mt-3"><strong>修复后，请重启应用。</strong></p>
+</div>
+
+{% if document %}
+<div class="mt-4">
+    <p>您上传的图片：<strong>{{ document }}</strong></p>
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="/signature_page" class="btn btn-primary">返回上传页面</a>
+</div>
+{% endblock %}
+

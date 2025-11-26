@@ -1,0 +1,99 @@
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background-color: #f4f7fc;
+    color: #2c3e50;
+}
+
+/* 顶部导航 */
+.navbar {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 侧边栏 */
+.sidebar {
+    background: linear-gradient(to bottom, #0b3c78, #174a96);
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .text-warning {
+    background-color: #ffffff22;
+    border-radius: 6px;
+}
+
+/* 上传区 */
+.upload-container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+/* 拖拽上传盒子 */
+.upload-box {
+    width: 280px;
+    height: 180px;
+    background-color: #eef4ff;
+    border: 2px dashed #007bff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: 0.3s ease;
+}
+
+.upload-box:hover {
+    background-color: #dbe9ff;
+    transform: scale(1.03);
+    cursor: pointer;
+}
+
+/* 按钮 */
+.btn-custom {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.2s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.btn-custom:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+/* 图像预览 */
+.img-preview {
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    border: 1px solid #ccc;
+}
+
+.img-preview:hover {
+    transform: scale(1.05);
+    cursor: zoom-in;
+}
+
+/* 卡片标题 */
+.img-title {
+    margin-top: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #2c3e50;
+    text-align: center;
+}
